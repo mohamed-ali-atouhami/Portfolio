@@ -4,7 +4,7 @@ import { content, type Project } from "@/lib/content"
 import { Reveal } from "@/components/reveal"
 
 function WorkCard({ project }: { project: Project }) {
-  const href = project.href
+  const href = project.href?.trim() || undefined
   const body = (
     <>
       <Image
