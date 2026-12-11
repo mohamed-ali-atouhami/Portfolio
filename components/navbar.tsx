@@ -38,7 +38,7 @@ export function Navbar() {
         aria-label="Primary"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6"
       >
-        <a href="#home" className="text-lg font-medium tracking-tight">
+        <a href="/#home" className="text-lg font-medium tracking-tight">
           {content.shortName}
         </a>
 
@@ -58,7 +58,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <a
-            href="#contact"
+            href="/#contact"
             className={cn(buttonVariants(), "hidden sm:inline-flex")}
           >
             Contact

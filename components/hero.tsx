@@ -48,7 +48,7 @@ export function Hero() {
         duration={0.6}
         className="relative z-10 mt-8 flex flex-wrap items-center justify-center gap-3"
       >
-        <a href="#work" className={buttonVariants()}>
+        <a href="/#work" className={buttonVariants()}>
           View work
         </a>
         <a

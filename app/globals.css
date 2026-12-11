@@ -205,6 +205,106 @@
   background: #bef264;
 }
 
+.project-gallery {
+  max-width: 36rem;
+  margin-inline: auto;
+  margin-top: 3rem;
+}
+
+.project-gallery [data-slot="carousel-content"] {
+  transition: height 0.2s ease;
+}
+
+.project-gallery [data-slot="carousel-content"] > div {
+  margin-left: 0;
+  align-items: flex-start;
+}
+
+.project-gallery [data-slot="carousel-item"] {
+  padding-left: 0;
+}
+
+.project-slide {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.project-slide-copy {
+  text-align: center;
+}
+
+.project-slide-eyebrow {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.project-slide-title {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-ovo), serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.project-shot {
+  position: relative;
+  aspect-ratio: 1918 / 988;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+
+.project-shot img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.project-caption {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+.project-slide-copy .project-caption {
+  margin-top: 0.75rem;
+}
+
+.project-slide-copy:not(:has(.project-slide-title)) .project-caption {
+  margin-top: 0;
+}
+
+.project-gallery-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.project-gallery-nav [data-slot="carousel-previous"],
+.project-gallery-nav [data-slot="carousel-next"] {
+  position: static;
+  inset: auto;
+  margin: 0;
+  transform: none;
+}
+
+.project-gallery-count {
+  margin: 0;
+  min-width: 4.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

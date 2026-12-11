@@ -1,46 +1,34 @@
 import Image from "next/image"
+import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { content, type Project } from "@/lib/content"
 import { Reveal } from "@/components/reveal"
 
 function WorkCard({ project }: { project: Project }) {
-  const href = project.href?.trim() || undefined
-  const body = (
-    <>
-      <Image
-        src={project.image}
-        alt={project.imageAlt}
-        fill
-        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-        className="object-cover object-top"
-      />
-      <div className="work-card-bar">
-        <div className="min-w-0">
-          <h3>{project.title}</h3>
-          <p>{project.description}</p>
-        </div>
-        <span className="work-card-arrow" aria-hidden={!href}>
-          <ArrowUpRight className="size-4" />
-        </span>
-      </div>
-    </>
-  )
-
   return (
     <Reveal hoverOnly hover={1.05} className="work-card">
-      {href ? (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="work-card-link"
-          aria-label={project.title}
-        >
-          {body}
-        </a>
-      ) : (
-        body
-      )}
+      <Link
+        href={`/work/${project.slug}`}
+        className="work-card-link"
+        aria-label={`${project.title} details`}
+      >
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          fill
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover object-top"
+        />
+        <div className="work-card-bar">
+          <div className="min-w-0">
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+          </div>
+          <span className="work-card-arrow" aria-hidden>
+            <ArrowUpRight className="size-4" />
+          </span>
+        </div>
+      </Link>
     </Reveal>
   )
 }
@@ -54,7 +42,7 @@ export function Work() {
         </Reveal>
         <Reveal delay={0.9} duration={0.6} className="work-grid mt-10">
           {content.projects.map((project) => (
-            <WorkCard key={project.title} project={project} />
+            <WorkCard key={project.slug} project={project} />
           ))}
         </Reveal>
       </Reveal>
