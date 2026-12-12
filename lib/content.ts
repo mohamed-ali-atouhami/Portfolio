@@ -225,15 +225,93 @@ export const content = {
       slug: "transport",
       title: "Transport",
       description: "Trips and tracking.",
-      details: "A transport management system for trips, shipments, and vehicles. Operators can plan routes, follow consignments, and keep vehicle activity in one place from dispatch to delivery.",
-      image: "/images/transport.png",
-      imageAlt: "Transport management dashboard",
+      details:
+        "Transport Management System (TMS) is a web app for logistics operations. Admins manage users, trips, vehicles, and expenses; drivers update trip status and report issues; clients request and track shipments. It includes role-based access, in-app notifications, image uploads, and an admin dashboard with live stats.",
+      image: "/images/admin_dahboard.jpg",
+      imageAlt: "Transport admin dashboard",
       href: "https://transport-management-system-tms-phi.vercel.app/",
+      demoLogin: {
+        username: "owner",
+        password: "owner@owner1234",
+      },
       gallery: [
         {
-          src: "/images/transport.png",
-          alt: "Transport management dashboard",
-          caption: "Transport dashboard for trips, shipments, and vehicle tracking.",
+          src: "/images/TMS/admin_users.jpg",
+          alt: "Transport admin users page",
+          caption:
+            "Admin users page for managing drivers, clients, and staff accounts.",
+        },
+        {
+          src: "/images/TMS/admin_driver_details.jpg",
+          alt: "Transport admin driver details",
+          caption:
+            "Driver details view with profile data and assignment information.",
+        },
+        {
+          src: "/images/TMS/admin_client_details.jpg",
+          alt: "Transport admin client details",
+          caption:
+            "Client details view for company contacts and shipping accounts.",
+        },
+        {
+          src: "/images/TMS/admin_vehicle_detail.jpg",
+          alt: "Transport admin vehicle details",
+          caption:
+            "Vehicle details page for fleet info, status, and related trips.",
+        },
+        {
+          src: "/images/TMS/admin_trip_detail.jpg",
+          alt: "Transport admin trip details",
+          caption:
+            "Admin trip detail with route, schedule, and assigned resources.",
+        },
+        {
+          src: "/images/TMS/admin_shipment_detail.jpg",
+          alt: "Transport admin shipment details",
+          caption:
+            "Shipment detail for tracking consignments from pickup to delivery.",
+        },
+        {
+          src: "/images/TMS/admin_notification.jpg",
+          alt: "Transport admin notifications",
+          caption:
+            "Admin notifications for trip updates, alerts, and system events.",
+        },
+        {
+          src: "/images/TMS/driver_dashboard.jpg",
+          alt: "Transport driver dashboard",
+          caption:
+            "Driver dashboard with the trips and tasks assigned for the day.",
+        },
+        {
+          src: "/images/TMS/driver_trips.jpg",
+          alt: "Transport driver trips",
+          caption:
+            "Driver trips list so drivers can open and follow their routes.",
+        },
+        {
+          src: "/images/TMS/driver_shipments.jpg",
+          alt: "Transport driver shipments",
+          caption:
+            "Driver shipments view for the packages linked to each trip.",
+        },
+        {
+          src: "/images/TMS/client_dashboard.jpg",
+          alt: "Transport client dashboard",
+          caption:
+            "Client dashboard for an overview of trips and shipment activity.",
+        },
+        {
+          src: "/images/TMS/client_trip_detail.jpg",
+          alt: "Transport client trip details",
+          caption:
+            "Client trip detail so customers can follow a shipment journey.",
+        },
+        {
+          src: "/images/TMS/client_shipment_details.jpg",
+          alt: "Transport client shipment details",
+          caption:
+            "Client shipment details with status and delivery information.",
         },
       ],
     },
@@ -272,6 +350,10 @@ export type Project = {
   imageAlt: string
   gallery: readonly ProjectImage[]
   href?: string
+  demoLogin?: {
+    username: string
+    password: string
+  }
 }
 
 export function getProjectBySlug(slug: string) {

@@ -68,8 +68,8 @@ async function ProjectContent({ params }: ProjectPageProps) {
   return (
     <main className="px-6 pt-28 pb-24">
       <div className="mx-auto max-w-3xl">
-        <Reveal>
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <Reveal className="project-page-header">
+          <div className="project-page-top">
             <Link
               href="/#work"
               className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -78,15 +78,34 @@ async function ProjectContent({ params }: ProjectPageProps) {
               Back to work
             </Link>
             {liveUrl ? (
-              <a
-                href={liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(buttonVariants({ variant: "outline" }), "inline-flex")}
-              >
-                Open live site
-                <ArrowUpRight className="size-4" />
-              </a>
+              <div className="project-live">
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(buttonVariants({ variant: "outline" }), "inline-flex")}
+                >
+                  Open live site
+                  <ArrowUpRight className="size-4" />
+                </a>
+                {project.demoLogin ? (
+                  <div className="project-demo-login">
+                    <p className="project-demo-login-hint">
+                      sign in with these credentials.
+                    </p>
+                    <dl className="project-demo-login-fields">
+                      <div>
+                        <dt>Username</dt>
+                        <dd>{project.demoLogin.username}</dd>
+                      </div>
+                      <div>
+                        <dt>Password</dt>
+                        <dd>{project.demoLogin.password}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                ) : null}
+              </div>
             ) : null}
           </div>
         </Reveal>
