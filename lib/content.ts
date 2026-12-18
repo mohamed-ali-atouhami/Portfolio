@@ -33,7 +33,7 @@ export const content = {
     src: "/images/about.jpeg",
     alt: "Mohamed Ali Atouhami",
   },
-  cv: "/mohamed ali's CV.pdf",
+  cv: "/mohamed_ali's_cv.pdf",
   contactLead: {
     eyebrow: "Connect with me",
     title: "Get in touch",
